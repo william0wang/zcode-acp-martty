@@ -4,7 +4,7 @@
 # that PR tags the release, creates the GitHub Release and publishes the npm
 # package via trusted publishing (OIDC — no NPM_TOKEN secret).
 #
-# One-time manual step: add this repo + package-npm.yml as the trusted
+# One-time manual step: add this repo + release.yml as the trusted
 # publisher workflow on npmjs.com for every published package — the thin
 # zcode-acp-martty package AND the five platform packages
 # (zcode-acp-martty-darwin-arm64, -darwin-x64, -linux-x64, -linux-arm64,
@@ -13,7 +13,7 @@
 # needs to originate from the configured repository.
 #
 # NOTE: the release tag is pushed with GITHUB_TOKEN, which by design does not
-# trigger package-npm.yml's `tags` push trigger — that path stays reserved for
+# trigger a `tags` push trigger — that path stays reserved for
 # manual/bootstrapping tags; automated releases publish from this workflow.
 name: Release
 
