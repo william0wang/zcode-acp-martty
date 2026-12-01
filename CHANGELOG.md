@@ -62,6 +62,13 @@ All notable changes to this project are documented here. The project follows
   is resolved. The same ids stay unchanged on routes whose catalogs still
   list them.
 
+### Fixed
+
+- Register the session a `session/fork` answer names (`sessionId`) the way
+  `session/new` does. Without it the first prompt after `/fork` was rejected
+  as an unknown session. Takes effect with `zcode-acp-server` 0.99.0 and
+  later, which answer V1 `session/fork` in the ACP draft's shape.
+
 ## [0.3.1] - 2026-09-30
 
 ### Changed

@@ -8,7 +8,10 @@ import { readCordisCapability } from './cordis-protocol.js'
 const identity = spec => JSON.stringify([spec.command, spec.args ?? [],
   Object.entries(spec.env ?? {}).sort(([a], [b]) => a.localeCompare(b))])
 const namespace = spec => createHash('sha256').update(identity(spec)).digest('hex').slice(0, 24)
-const setupMethods = new Set(['session/new', 'session/load', 'session/resume'])
+// `session/fork` answers with the NEW session in `sessionId`, so it sets one
+// up like `session/new`: unregistered, the fork's first prompt is rejected as
+// an unknown session instead of reaching the Harness that forked it.
+const setupMethods = new Set(['session/new', 'session/load', 'session/resume', 'session/fork'])
 
 export function createAgentPool(initial, { spawnAgent, resolveAgent, diagnosticError, timeoutMs = 20 * 60_000 }) {
   const input = new PassThrough()
