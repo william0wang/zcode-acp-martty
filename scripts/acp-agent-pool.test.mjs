@@ -107,6 +107,20 @@ test('unknown session ids are rejected instead of reaching the default Harness',
   assert.ok((await c.request('session/prompt',{sessionId:'missing',prompt:[]})).error)
 })
 
+test('a fork registers its new session on the source’s Harness, so the fork’s first prompt is routed', {timeout:5000}, async t => {
+  const c = client(t)
+  await c.request('initialize', {protocolVersion:1})
+  c.service.setDefaultAgent(fixture('beta', `
+    if (request.method === 'session/fork') { reply({sessionId:'session-'+(++next)}); return; }
+  `))
+  const source = (await c.request('session/new')).result.sessionId
+  const forked = (await c.request('session/fork', {sessionId:source, cwd:process.cwd(), mcpServers:[]})).result.sessionId
+  assert.match(forked, /^martty:[a-f0-9]{24}:session-2$/, 'the fork id is namespaced like a session created on that Harness')
+  const reply = await c.request('session/prompt', {sessionId:forked, prompt:[]})
+  assert.equal(reply.result?._meta.fixture, 'beta')
+  assert.equal(reply.result?._meta.sessionId, 'session-2')
+})
+
 test('authentication and its session retry remain on the originating Harness after the default changes', {timeout:5000}, async t => {
   const c = client(t)
   await c.request('initialize', {protocolVersion:1})
