@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1-zcode.2](https://github.com/william0wang/zcode-acp-martty/compare/v0.3.1-zcode.1...v0.3.1-zcode.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* register a session/fork answer as a session so the fork's first prompt is routed ([#8](https://github.com/william0wang/zcode-acp-martty/issues/8)) ([4bd92da](https://github.com/william0wang/zcode-acp-martty/commit/4bd92da127004dd72fc96d2773193d7f0dd8ddb1))
+
 ## [0.3.1-zcode.1](https://github.com/william0wang/zcode-acp-martty/compare/v0.2.39-zcode.6...v0.3.1-zcode.1) (2026-10-12)
 
 
